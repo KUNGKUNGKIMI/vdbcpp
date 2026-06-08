@@ -1,0 +1,117 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 45 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from TypesTest
+[ RUN      ] TypesTest.ConfigDefaults
+[       OK ] TypesTest.ConfigDefaults (0 ms)
+[ RUN      ] TypesTest.ConfigValidation
+[       OK ] TypesTest.ConfigValidation (0 ms)
+[ RUN      ] TypesTest.EnumConversion
+[       OK ] TypesTest.EnumConversion (0 ms)
+[ RUN      ] TypesTest.Constants
+[       OK ] TypesTest.Constants (0 ms)
+[----------] 4 tests from TypesTest (0 ms total)
+
+[----------] 7 tests from DistanceTest
+[ RUN      ] DistanceTest.L2Float32
+[       OK ] DistanceTest.L2Float32 (0 ms)
+[ RUN      ] DistanceTest.L2Int8
+[       OK ] DistanceTest.L2Int8 (0 ms)
+[ RUN      ] DistanceTest.IPFloat32
+[       OK ] DistanceTest.IPFloat32 (0 ms)
+[ RUN      ] DistanceTest.CosineFloat32
+[       OK ] DistanceTest.CosineFloat32 (0 ms)
+[ RUN      ] DistanceTest.HammingBinary
+[       OK ] DistanceTest.HammingBinary (0 ms)
+[ RUN      ] DistanceTest.FactoryReturnsCorrectType
+[       OK ] DistanceTest.FactoryReturnsCorrectType (0 ms)
+[ RUN      ] DistanceTest.NormalizeVector
+[       OK ] DistanceTest.NormalizeVector (0 ms)
+[----------] 7 tests from DistanceTest (0 ms total)
+
+[----------] 5 tests from ConcurrentTest
+[ RUN      ] ConcurrentTest.ReadLockNoBlocking
+[       OK ] ConcurrentTest.ReadLockNoBlocking (10 ms)
+[ RUN      ] ConcurrentTest.WriteBlocksReaders
+[       OK ] ConcurrentTest.WriteBlocksReaders (50 ms)
+[ RUN      ] ConcurrentTest.AtomicCounterBasic
+[       OK ] ConcurrentTest.AtomicCounterBasic (0 ms)
+[ RUN      ] ConcurrentTest.AtomicCounterThreaded
+[       OK ] ConcurrentTest.AtomicCounterThreaded (0 ms)
+[ RUN      ] ConcurrentTest.PaddedCounter
+[       OK ] ConcurrentTest.PaddedCounter (0 ms)
+[----------] 5 tests from ConcurrentTest (61 ms total)
+
+[----------] 7 tests from StorageTest
+[ RUN      ] StorageTest.AddAndRetrieveFloat32
+[       OK ] StorageTest.AddAndRetrieveFloat32 (0 ms)
+[ RUN      ] StorageTest.DuplicateID
+[       OK ] StorageTest.DuplicateID (0 ms)
+[ RUN      ] StorageTest.RemoveAndRecheck
+[       OK ] StorageTest.RemoveAndRecheck (0 ms)
+[ RUN      ] StorageTest.TypeMismatch
+[       OK ] StorageTest.TypeMismatch (0 ms)
+[ RUN      ] StorageTest.DimensionMismatch
+[       OK ] StorageTest.DimensionMismatch (0 ms)
+[ RUN      ] StorageTest.AddInt8
+[       OK ] StorageTest.AddInt8 (0 ms)
+[ RUN      ] StorageTest.ClearAndReuse
+[       OK ] StorageTest.ClearAndReuse (0 ms)
+[----------] 7 tests from StorageTest (0 ms total)
+
+[----------] 7 tests from HNSWGraphTest
+[ RUN      ] HNSWGraphTest.AddNode
+[       OK ] HNSWGraphTest.AddNode (0 ms)
+[ RUN      ] HNSWGraphTest.AddLinkBidirectional
+[       OK ] HNSWGraphTest.AddLinkBidirectional (0 ms)
+[ RUN      ] HNSWGraphTest.EntryPoint
+[       OK ] HNSWGraphTest.EntryPoint (0 ms)
+[ RUN      ] HNSWGraphTest.MaxLevel
+[       OK ] HNSWGraphTest.MaxLevel (0 ms)
+[ RUN      ] HNSWGraphTest.LevelDistribution
+[       OK ] HNSWGraphTest.LevelDistribution (0 ms)
+[ RUN      ] HNSWGraphTest.LinkLimit
+[       OK ] HNSWGraphTest.LinkLimit (0 ms)
+[ RUN      ] HNSWGraphTest.LevelAccessBounds
+[       OK ] HNSWGraphTest.LevelAccessBounds (0 ms)
+[----------] 7 tests from HNSWGraphTest (0 ms total)
+
+[----------] 9 tests from HNSWTest
+[ RUN      ] HNSWTest.CreateAndAdd
+[       OK ] HNSWTest.CreateAndAdd (0 ms)
+[ RUN      ] HNSWTest.AddMultiple
+[       OK ] HNSWTest.AddMultiple (1 ms)
+[ RUN      ] HNSWTest.SearchReturnsResults
+[       OK ] HNSWTest.SearchReturnsResults (59 ms)
+[ RUN      ] HNSWTest.EmptyIndexSearch
+[       OK ] HNSWTest.EmptyIndexSearch (0 ms)
+[ RUN      ] HNSWTest.DuplicateAdd
+[       OK ] HNSWTest.DuplicateAdd (0 ms)
+[ RUN      ] HNSWTest.SearchRecall
+[       OK ] HNSWTest.SearchRecall (0 ms)
+[ RUN      ] HNSWTest.RemoveSingleElement
+[       OK ] HNSWTest.RemoveSingleElement (0 ms)
+[ RUN      ] HNSWTest.RemoveThenSearch
+[       OK ] HNSWTest.RemoveThenSearch (1 ms)
+[ RUN      ] HNSWTest.RemoveNonExistent
+[       OK ] HNSWTest.RemoveNonExistent (0 ms)
+[----------] 9 tests from HNSWTest (62 ms total)
+
+[----------] 6 tests from SerializeTest
+[ RUN      ] SerializeTest.SaveAndLoadRoundtrip
+[       OK ] SerializeTest.SaveAndLoadRoundtrip (1 ms)
+[ RUN      ] SerializeTest.FileNotFound
+[       OK ] SerializeTest.FileNotFound (0 ms)
+[ RUN      ] SerializeTest.BadMagic
+[       OK ] SerializeTest.BadMagic (0 ms)
+[ RUN      ] SerializeTest.EmptyIndexSaveLoad
+[       OK ] SerializeTest.EmptyIndexSaveLoad (0 ms)
+[ RUN      ] SerializeTest.RoundtripHeader
+[       OK ] SerializeTest.RoundtripHeader (0 ms)
+[ RUN      ] SerializeTest.ChecksumDetectsCorruption
+[       OK ] SerializeTest.ChecksumDetectsCorruption (0 ms)
+[----------] 6 tests from SerializeTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 45 tests from 7 test suites ran. (126 ms total)
+[  PASSED  ] 45 tests.

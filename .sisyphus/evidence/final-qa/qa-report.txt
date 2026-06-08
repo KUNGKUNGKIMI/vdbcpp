@@ -1,0 +1,121 @@
+VDB QA Report — Final Manual Verification
+============================================
+
+Date:   2026-06-08
+Agent:  Sisyphus-Junior (F3: Real Manual QA)
+Build:  Clean scratch build at /tmp/vdb_build_test (Release)
+
+================================================================================
+1. CLEAN BUILD FROM SCRATCH
+================================================================================
+  cmake configure:  PASS
+  cmake build:      PASS (all targets: libvdb.so, libvdb_static.a, test_vdb,
+                           basic_usage, bench_vdb)
+
+================================================================================
+2. UNIT TEST SUITE (45 tests, 7 suites)
+================================================================================
+  TypesTest          4/4  PASS
+  DistanceTest       7/7  PASS
+  ConcurrentTest     5/5  PASS
+  StorageTest        7/7  PASS
+  HNSWGraphTest      7/7  PASS
+  HNSWTest           9/9  PASS
+  SerializeTest      6/6  PASS
+  ----------------------------------------
+  TOTAL             45/45 PASS  (126 ms)
+
+  Verdict: ALL PASS
+
+================================================================================
+3. EXAMPLE PROGRAM (basic_usage)
+================================================================================
+  1000 vectors added, top-5 search returned, save successful.
+  Verdict: PASS
+
+================================================================================
+4. CROSS-TASK INTEGRATION QA (6 scenarios, 30 checks)
+================================================================================
+
+  SCENARIO 1: Create → Add → Search → Update → Save
+    create index                    PASS
+    add 100 vectors                 PASS
+    size == 100                     PASS
+    search returns results           PASS
+    update existing vector           FAIL  ← BUG #1
+    size unchanged after update     PASS
+    save to file                    PASS
+
+  SCENARIO 2: Load → Verify → Search → Determinism
+    load index from file            PASS
+    loaded size matches saved       PASS
+    search on loaded index works    PASS
+    loaded results are deterministic PASS
+
+  SCENARIO 3: Remove → Verify exclusion → Remove stale [INTEGRATION]
+    create index                    PASS
+    add 50 vectors                  PASS
+    remove 10 vectors               PASS
+    size == 40 after removal        PASS
+    removed IDs excluded            PASS
+    remove already-removed → VDB_NOT_FOUND  PASS
+    remove non-existent → VDB_NOT_FOUND     PASS
+
+  SCENARIO 4: Empty index edge cases [EDGE]
+    create empty index              PASS
+    empty index size == 0           PASS
+    search empty index returns 0    PASS
+    save empty index                PASS
+    load empty, verify size 0       PASS
+    remove from empty → VDB_NOT_FOUND PASS
+    clear empty index succeeds       FAIL  ← BUG #2
+
+  SCENARIO 5: Roundtrip consistency [INTEGRATION]
+    create + add 30 vectors         PASS
+    save → destroy → load → search → compare  PASS
+
+  SCENARIO 6: Input validation [EDGE]
+    create with NULL config         PASS
+    create with zero dimension      PASS
+    load non-existent file          PASS
+
+  ----------------------------------------
+  Scenarios:    10/11 pass  (91%)
+  Integration:   9/9  pass  (100%)
+  Edge Cases:    9/10 pass  (90%)
+
+================================================================================
+5. BUGS FOUND
+================================================================================
+
+  BUG #1 [Scenario 1 — Update]: vdb_add with existing ID returns VDB_EXISTS (-5)
+    Severity: LOW
+    Impact:   In-place vector update via vdb_add is not implemented.
+              README states "Insert or update a vector by ID" but the
+              implementation does not support update. The existing vector
+              is preserved (idempotent, no data loss).
+    Fix:      Either add update support or update documentation.
+
+  BUG #2 [Scenario 4 — Clear Empty]: vdb_clear on fresh/empty index returns
+              VDB_NOT_SUPPORTED (-7) instead of VDB_SUCCESS (0)
+    Severity: LOW
+    Impact:   Calling vdb_clear on a freshly created (never-used) index fails
+              with -7. The index is already empty, so functionally correct,
+              but the return code is misleading per the API contract.
+    Fix:      vdb_clear should return VDB_SUCCESS when the index is empty
+              (no-op success).
+
+================================================================================
+6. VERDICT
+================================================================================
+  Unit Tests:    45/45  (100%)  PASS
+  Build:         Clean    PASS
+  Example:       Works    PASS
+  Integration:   9/9     (100%)  PASS
+  Edge Cases:    9/10    (90%)   2 low-severity bugs
+
+  VERDICT: REJECT
+  Reason:   2 documented API contract violations (vdb_add update, vdb_clear empty).
+            No crashes, no corruption, no data loss.
+            Safe to fix post-MVP, but should be resolved before release.
+================================================================================

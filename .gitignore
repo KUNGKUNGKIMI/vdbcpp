@@ -1,0 +1,7 @@
+build/
+*.o
+*.so
+*.a
+*.wal
+*.vdb
+.DS_Store
